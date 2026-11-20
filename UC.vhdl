@@ -22,7 +22,9 @@ entity UC is
          wr_instr       : out unsigned(2 downto 0); -- registrador de destino
          Z              : in  std_logic; -- flag de zero
          OV             : in  std_logic; -- flag de overflow
-         N              : in  std_logic  -- flag de negativo
+         N              : in  std_logic;  -- flag de negativo
+         address_RAM    : out unsigned(6 downto 0); -- endereco da RAM
+         seletor_banco  : out std_logic -- seletor que define se o dado que vai ser escrito no banco vai receber um valor ou nao da RAM
     );
         
 end entity;
@@ -152,6 +154,12 @@ begin
 
 -- BPL (FORMATO D) (> ) condicional Z = 0 and N = OV
 -- 1001
+
+-- LW (FORMATO B) (carrega o valor da RAM para rd) e os 7 bits menos significativos sao o endereço
+-- 1010
+
+-- SW (FORMATO B) (armazena o valor de rd na RAM) e os 7 bits menos significativos sao o endereço
+-- 1011
 
 seletor_1 <= '1' when state_UC = "01" and opcode = "0001" else
              '0' when state_UC = "01" and opcode = "0010" else

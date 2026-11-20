@@ -6,13 +6,13 @@ entity registrador is
     port( clk_reg   : in std_logic;
           rst_reg   : in std_logic;
           wr_en_reg : in std_logic;
-          data_in   : in signed(31 downto 0);
-          data_out  : out signed(31 downto 0)
+          data_in   : in signed(15 downto 0);
+          data_out  : out signed(15 downto 0)
     );
 end entity;
 
 architecture a_registrador of registrador is
-    signal registro: signed(31 downto 0);
+    signal registro: signed(15 downto 0);
 
 begin
     process(clk_reg, rst_reg, wr_en_reg)  -- acionado se houver mudança em clk, rst ou wr_en
