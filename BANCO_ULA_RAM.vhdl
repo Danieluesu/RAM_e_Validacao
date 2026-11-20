@@ -4,7 +4,23 @@ use ieee.numeric_std.all;
 
 entity BANCO_ULA_RAM is
     port( 
-        clk : in  std_logic
+        clk           : in  std_logic;
+        rst           : in  std_logic;
+        wr_en_banco   : in  std_logic;
+        wr_en_RAM     : in  std_logic;
+        cte           : in  signed(31 downto 0); -- constante a
+        address_RAM   : in  unsigned(6 downto 0);
+        data_in_RAM   : in  signed(31 downto 0);
+        seletor_banco : in  std_logic;
+        seletor_cte   : in  std_logic; -- seletor que define se a ULA vai receber uma constante
+        seletor_1     : in  std_logic;
+        seletor_2     : in  std_logic;
+        Z             : out std_logic;
+        OV            : out std_logic;
+        N             : out std_logic;
+        r1            : in  unsigned(2 downto 0);
+        r2            : in  unsigned(2 downto 0);
+        wr            : in  unsigned(2 downto 0)
     );
 end entity;
 
@@ -13,10 +29,10 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
     component ram is
         port( 
               clk      : in std_logic;
-              endereco : in unsigned(6 downto 0);
+              address : in unsigned(6 downto 0);
               wr_en    : in std_logic;
-              dado_in  : in unsigned(15 downto 0);
-              dado_out : out unsigned(15 downto 0) 
+              data_in  : in signed(31 downto 0);
+              data_out : out signed(31 downto 0) 
         );
     end component;
 
@@ -35,12 +51,54 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
               r1_BU        : in  unsigned(2 downto 0);
               r2_BU        : in  unsigned(2 downto 0);
               wr_BU        : in  unsigned(2 downto 0);
-              data_BU      : in  signed(31 downto 0);
+              data_BU      : in  signed(31 downto 0); --entrada de dados para o banco de registradores 
               resultado_BU : out signed(31 downto 0)   
         );
     end component;
 
+    component MUX_RAM_ULA is
+        port(
+            seletor_banco : in  std_logic;
+            data_RAM      : in  signed(31 downto 0);
+            data_ULA      : in  signed(31 downto 0);
+            data_out      : out signed(31 downto 0)
+        );
+    end component;
+
+    signal aux_data_RAM, aux_data_ULA, aux_data_out : signed(31 downto 0);
+
 begin
 
+    inst_MUX_RAM_ULA: MUX_RAM_ULA port map(
+                      seletor_banco => seletor_banco, 
+                      data_RAM      => aux_data_RAM, 
+                      data_ULA      => aux_data_ULA, 
+                      data_out      => aux_data_out
+    );
+    inst_RAM: ram port map(
+                      clk      => clk, 
+                      address  => address_RAM, 
+                      wr_en    => wr_en_RAM, 
+                      data_in  => data_in_RAM, 
+                      data_out => aux_data_RAM
+    );
+
+    inst_BANCO_ULA: BANCO_ULA port map(
+                      clk_BU       => clk, 
+                      rst_BU       => rst, 
+                      wr_en_BU     => wr_en_banco,
+                      cte          => cte, 
+                      seletor_cte  => seletor_cte,
+                      seletor_1_BU => seletor_1,
+                      seletor_2_BU => seletor_2,
+                      Z_BU         => Z,
+                      OV_BU        => OV,
+                      N_BU         => N,
+                      r1_BU        => r1,
+                      r2_BU        => r2,
+                      wr_BU        => wr,
+                      data_BU      => aux_data_out,
+                      resultado_BU => aux_data_ULA
+    );
 
 end architecture;

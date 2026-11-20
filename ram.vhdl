@@ -5,10 +5,10 @@ use ieee.numeric_std.all;
 entity ram is
    port( 
          clk      : in std_logic;
-         endereco : in unsigned(6 downto 0);
+         address : in unsigned(6 downto 0);
          wr_en    : in std_logic;
-         dado_in  : in signed(31 downto 0);
-         dado_out : out signed(31 downto 0) 
+         data_in  : in signed(31 downto 0);
+         data_out : out signed(31 downto 0) 
    );
 end entity;
 
@@ -21,10 +21,10 @@ begin
    begin
       if rising_edge(clk) then
          if wr_en='1' then
-            conteudo_ram(to_integer(endereco)) <= dado_in;
+            conteudo_ram(to_integer(address)) <= data_in;
          end if;
       end if;
    end process;
-   dado_out <= conteudo_ram(to_integer(endereco));
+   data_out <= conteudo_ram(to_integer(address));
    
 end architecture;
