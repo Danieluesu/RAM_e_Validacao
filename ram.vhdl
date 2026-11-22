@@ -5,7 +5,7 @@ use ieee.numeric_std.all;
 entity ram is
    port( 
          clk      : in std_logic;
-         address : in unsigned(6 downto 0);
+         address  : in unsigned(6 downto 0);
          wr_en    : in std_logic;
          data_in  : in signed(31 downto 0);
          data_out : out signed(31 downto 0) 
@@ -25,6 +25,7 @@ begin
          end if;
       end if;
    end process;
+   
    data_out <= conteudo_ram(to_integer(address));
    
 end architecture;

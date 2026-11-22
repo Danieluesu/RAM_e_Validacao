@@ -8,6 +8,7 @@ entity UC is
          rst_UC         : in  std_logic;
          pc_wr_en_o     : out std_logic;
          banco_wr_en_o  : out std_logic;
+         ram_wr_en_o    : out std_logic;
          rom_read_en_o  : out std_logic;
          PC_address_out : out signed(6 downto 0); -- endereco absoluto ou salto cte   
          instr          : in  unsigned(15 downto 0); -- instrução a ser decodificada
@@ -152,11 +153,11 @@ begin
 -- BLE (FORMATO D) (<=) condicional Z = 1 or N != OV
 -- 1000
 
--- BPL (FORMATO D) (> ) condicional Z = 0 and N = OV
+-- BPL (FORMATO D) (>) condicional Z = 0 and N = OV
 -- 1001
 
 -- LW (FORMATO B) (carrega o valor da RAM para rd) e os 7 bits menos significativos sao o endereço
--- 1010
+-- 1010 
 
 -- SW (FORMATO B) (armazena o valor de rd na RAM) e os 7 bits menos significativos sao o endereço
 -- 1011
@@ -207,6 +208,7 @@ r2_instr <= rs2 when state_UC = "01" and
                        opcode = "0010") else
             rs1 when opcode = "0101" and state_UC = "01" else 
             rs1 when opcode = "0110" and state_UC = "01" else
+            rd  when opcode = "1011" and state_UC = "01" else -- SW
             (others => '0');
 
 cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
@@ -218,6 +220,22 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
             (others => '0');
   
 
+ seletor_banco <= '1' when state_UC = "01" and
+                        (opcode = "0001" or
+                         opcode = "0010" or
+                         opcode = "0011" or
+                         opcode = "0100" or
+                         opcode = "0101" or
+                         opcode = "0110") else
+              '0' when state_UC = "01" and
+                        opcode = "1010" 
+                         else
+              '0';
+
+ address_RAM <= unsigned(instr(6 downto 0)) when state_UC = "01" and
+                                                (opcode = "1010" or
+                                                 opcode = "1011") else
+                (others => '0');
   -- SALTOS
  
   jump_signal           <= '1' when opcode = "0111" else
@@ -249,9 +267,14 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
          opcode = "0101" or  -- SUBI
          opcode = "0110"     -- MOV
      )
-    else '0';     
+    else '0';
+
   pc_wr_en_o    <= '1' when state_UC = "01" and rst_UC = '0' else
-                   '0'; -- EXECUTE
+                   '0'; 
+
+  ram_wr_en_o    <= '1' when state_UC = "01" and rst_UC = '0' 
+                    and opcode = "1011" else
+                    '0'; 
   
   PC_address_out <= data_signal;
   jump           <= jump_signal;

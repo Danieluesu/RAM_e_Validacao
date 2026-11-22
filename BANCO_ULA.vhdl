@@ -7,7 +7,7 @@ entity BANCO_ULA is
         clk_BU       : in  std_logic;
         rst_BU       : in  std_logic;
         wr_en_BU     : in  std_logic;
-        cte          : in  signed(15 downto 0); -- constante a ser usada na ULA
+        cte          : in  signed(31 downto 0); -- constante a ser usada na ULA
         seletor_cte  : in  std_logic; -- seletor que define se a ULA vai receber uma constante
         seletor_1_BU : in  std_logic;
         seletor_2_BU : in  std_logic;
@@ -17,8 +17,9 @@ entity BANCO_ULA is
         r1_BU        : in  unsigned(2 downto 0);
         r2_BU        : in  unsigned(2 downto 0);
         wr_BU        : in  unsigned(2 downto 0);
-        data_BU      : in  signed(15 downto 0);
-        resultado_BU : out signed(15 downto 0)   
+        data_BU      : in  signed(31 downto 0);
+        resultado_BU : out signed(31 downto 0);
+        data_r2_RAM  : out signed(31 downto 0) -- saida de dados do banco de registradores para a RAM   
     );
 end entity;
 
@@ -32,27 +33,30 @@ architecture a_BANCO_ULA of BANCO_ULA is
              r1          : in  unsigned(2 downto 0);
              r2          : in  unsigned(2 downto 0);
              wr          : in  unsigned(2 downto 0);
-             data_wr     : in  signed(15 downto 0);
-             data_r1     : out signed(15 downto 0);
-             data_r2     : out signed(15 downto 0)
+             data_wr     : in  signed(31 downto 0);
+             data_r1     : out signed(31 downto 0);
+             data_r2     : out signed(31 downto 0)
         );
     end component;
     
     component ula is
         port(
-             prim_valor : in  signed(15 downto 0);
-             seg_valor  : in  signed(15 downto 0);
+             prim_valor : in  signed(31 downto 0);
+             seg_valor  : in  signed(31 downto 0);
              seletor_1  : in  std_logic;
              seletor_2  : in  std_logic;
-             resultado  : out signed(15 downto 0);
+             resultado  : out signed(31 downto 0);
              OV         : out std_logic;
              Z          : out std_logic;
              N          : out std_logic
         );
     end component;
     
-    signal conexao_r1_prim_val, conexao_r2_mux_cte : signed(15 downto 0);
-    signal saida_mux_cte                           : signed(15 downto 0);
+    signal conexao_r1_prim_val, conexao_r2_mux_cte : signed(31 downto 0);
+    signal saida_mux_cte                           : signed(31 downto 0);
+    signal aux_data_r2_RAM                             : signed(31 downto 0);
+
+   
 
 begin
     inst_banco: banco port map(
@@ -66,7 +70,10 @@ begin
                       data_r2     => conexao_r2_mux_cte,
                       data_wr     => data_BU
     );
-        
+
+    aux_data_r2_RAM <= conexao_r2_mux_cte;
+    data_r2_RAM <= aux_data_r2_RAM;
+
     saida_mux_cte <= cte when seletor_cte = '1' else
                      conexao_r2_mux_cte;
     

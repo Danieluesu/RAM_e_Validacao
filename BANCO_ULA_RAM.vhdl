@@ -2,6 +2,10 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
+-- se for carregar um valor para a RAM, o valor que vai ser carregado é o 
+-- que está no registrador r2 do banco de registradores. Definido pelo opcode
+-- da instrucao
+
 entity BANCO_ULA_RAM is
     port( 
         clk           : in  std_logic;
@@ -10,7 +14,6 @@ entity BANCO_ULA_RAM is
         wr_en_RAM     : in  std_logic;
         cte           : in  signed(31 downto 0); -- constante a
         address_RAM   : in  unsigned(6 downto 0);
-        data_in_RAM   : in  signed(31 downto 0);
         seletor_banco : in  std_logic;
         seletor_cte   : in  std_logic; -- seletor que define se a ULA vai receber uma constante
         seletor_1     : in  std_logic;
@@ -52,7 +55,8 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
               r2_BU        : in  unsigned(2 downto 0);
               wr_BU        : in  unsigned(2 downto 0);
               data_BU      : in  signed(31 downto 0); --entrada de dados para o banco de registradores 
-              resultado_BU : out signed(31 downto 0)   
+              resultado_BU : out signed(31 downto 0);
+              data_r2_RAM  : out signed(31 downto 0) -- saida de dados do banco de registradores para a RAM   
         );
     end component;
 
@@ -65,7 +69,7 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
         );
     end component;
 
-    signal aux_data_RAM, aux_data_ULA, aux_data_out : signed(31 downto 0);
+    signal aux_data_RAM, aux_data_ULA, aux_data_out, aux_data_r2_RAM : signed(31 downto 0);
 
 begin
 
@@ -79,7 +83,7 @@ begin
                       clk      => clk, 
                       address  => address_RAM, 
                       wr_en    => wr_en_RAM, 
-                      data_in  => data_in_RAM, 
+                      data_in  => aux_data_r2_RAM, 
                       data_out => aux_data_RAM
     );
 
@@ -98,7 +102,8 @@ begin
                       r2_BU        => r2,
                       wr_BU        => wr,
                       data_BU      => aux_data_out,
-                      resultado_BU => aux_data_ULA
+                      resultado_BU => aux_data_ULA,
+                      data_r2_RAM => aux_data_r2_RAM
     );
 
 end architecture;
