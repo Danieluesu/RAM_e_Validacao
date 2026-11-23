@@ -19,7 +19,7 @@ architecture a_processador of processador is
         wr_en_banco   : in  std_logic;
         wr_en_RAM     : in  std_logic;
         cte           : in  signed(31 downto 0); -- constante a
-        address_RAM   : in  unsigned(6 downto 0);
+       
         seletor_banco : in  std_logic;
         seletor_cte   : in  std_logic; -- seletor que define se a ULA vai receber uma constante
         seletor_1     : in  std_logic;
@@ -52,7 +52,7 @@ architecture a_processador of processador is
           Z                     : in  std_logic; -- flag de zero
           OV                    : in  std_logic; -- flag de overflow
           N                     : in  std_logic;  -- flag de negativo
-          address_RAM     : out unsigned(6 downto 0); -- endereco da RAM
+         
           seletor_banco  : out std_logic; -- seletor que define se a ULA vai receber o valor do banco de registradores
           seletor_RAM    : out std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
         );
@@ -71,7 +71,7 @@ architecture a_processador of processador is
     signal aux_N           : std_logic;
     signal aux_seletor_banco   : std_logic;
     signal aux_wr_en_RAM     : std_logic;
-    signal aux_address_RAM     : unsigned(6 downto 0);
+    
     signal aux_seletor_RAM     : std_logic;
 
 begin
@@ -92,7 +92,7 @@ begin
                                wr        => aux_wr,
                                seletor_banco => aux_seletor_banco,
                                wr_en_RAM     => aux_wr_en_RAM,
-                               address_RAM   => aux_address_RAM,
+                               
                                seletor_RAM     => aux_seletor_RAM
     );
 
@@ -111,7 +111,7 @@ begin
                                OV => aux_OV,
                                N => aux_N,
                                ram_wr_en => aux_wr_en_RAM,
-                               address_RAM => aux_address_RAM,
+                               
                                seletor_banco => aux_seletor_banco,
                                seletor_RAM => aux_seletor_RAM
     );
