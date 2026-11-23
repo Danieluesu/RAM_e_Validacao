@@ -14,14 +14,14 @@ architecture a_ROM of ROM is
    type mem is array (0 to 127) of unsigned(15 downto 0);
    constant content_rom : mem := (
       -- caso address_ROM => conteudo
-      0  => B"0001_011_000000000", -- LD R3,0
-      1  => B"0001_100_000000000", -- LD R4,0
-      2  => B"0001_001_000011110", -- LD R1,30
-      3  => B"0010_100_011_100_000", -- ADD R4,R3,R4
-      4  => B"0011_011_011_000001", -- ADDI R3,R3,1
-      5  => B"0100_000_011_011110", -- SUBI R0,R3,30
-      6  => B"1001_000000000011", -- BPL R0,R1,3
-      7 => B"0110_101_100_000000", -- MOV R5,R4
+      0  => B"0001_011_000000001", -- LD R3,1
+      1  => B"0001_100_000000100", -- LD R4,4
+      2  => B"0001_001_000001001", -- LD R1,9
+      3  => B"1011_011_000000001", -- Posicao 1 da RAM recebe o valor do registrador R3
+      4  => B"1011_001_000000100", -- Posicao 4 da RAM recebe o valor do registrador R1
+      5  => B"0011_001_011_011110", -- ADDI R1,R3,30
+      6  => B"0110_101_001_000000", -- MOV R5,R1 
+      7  => B"1010_010_000000100", -- R2 recebe o valor da posicao 4 da RAM
       -- abaixo: casos omissos => (zero em todos os bits)
       others => (others=>'0')
    );
