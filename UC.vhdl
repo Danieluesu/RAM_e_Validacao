@@ -277,7 +277,8 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
          opcode = "0011" or  -- ADDI
          opcode = "0100" or  -- SUB
          opcode = "0101" or  -- SUBI
-         opcode = "0110"     -- MOV
+         opcode = "0110" or    -- MOV
+         opcode = "1010"      -- LW
      )
     else '0';
 
