@@ -15,6 +15,6 @@ architecture rtl of MUX_RAM_ULA is
 
 begin
 
-    data_out <= data_RAM when seletor_banco = '1' else data_ULA;
+    data_out <= data_RAM when seletor_banco = '0' else data_ULA;
 
 end architecture;
