@@ -12,8 +12,7 @@ entity BANCO_ULA_RAM is
         rst           : in  std_logic;
         wr_en_banco   : in  std_logic;
         wr_en_RAM     : in  std_logic;
-        cte           : in  signed(31 downto 0); -- constante a
-        address_RAM   : in  unsigned(6 downto 0);
+        cte           : in  signed(31 downto 0); -- constante a ser usada na ULA
         seletor_banco : in  std_logic;
         seletor_cte   : in  std_logic; -- seletor que define se a ULA vai receber uma constante
         seletor_1     : in  std_logic;
@@ -23,7 +22,9 @@ entity BANCO_ULA_RAM is
         N             : out std_logic;
         r1            : in  unsigned(2 downto 0);
         r2            : in  unsigned(2 downto 0);
-        wr            : in  unsigned(2 downto 0)
+        wr            : in  unsigned(2 downto 0);
+        seletor_RAM    : in  std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
+       
     );
 end entity;
 
@@ -56,7 +57,9 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
               wr_BU        : in  unsigned(2 downto 0);
               data_BU      : in  signed(31 downto 0); --entrada de dados para o banco de registradores 
               resultado_BU : out signed(31 downto 0);
-              data_r2_RAM  : out signed(31 downto 0) -- saida de dados do banco de registradores para a RAM   
+              data_r2_RAM  : out signed(31 downto 0); -- saida de dados do banco de registradores para a RAM
+              resultado_RAM : out unsigned(6 downto 0); -- saida de dados da ULA para a RAM
+              seletor_RAM : in std_logic
         );
     end component;
 
@@ -70,6 +73,7 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
     end component;
 
     signal aux_data_RAM, aux_data_ULA, aux_data_out, aux_data_r2_RAM : signed(31 downto 0);
+    signal aux_resultado_RAM : unsigned(6 downto 0);
 
 begin
 
@@ -81,7 +85,7 @@ begin
     );
     inst_RAM: ram port map(
                       clk      => clk, 
-                      address  => address_RAM, 
+                      address  => aux_resultado_RAM, 
                       wr_en    => wr_en_RAM, 
                       data_in  => aux_data_r2_RAM, 
                       data_out => aux_data_RAM
@@ -103,7 +107,9 @@ begin
                       wr_BU        => wr,
                       data_BU      => aux_data_out,
                       resultado_BU => aux_data_ULA,
-                      data_r2_RAM => aux_data_r2_RAM
+                      data_r2_RAM => aux_data_r2_RAM,
+                      seletor_RAM => seletor_RAM,
+                      resultado_RAM => aux_resultado_RAM
     );
 
 end architecture;

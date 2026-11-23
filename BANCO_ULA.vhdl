@@ -19,7 +19,9 @@ entity BANCO_ULA is
         wr_BU        : in  unsigned(2 downto 0);
         data_BU      : in  signed(31 downto 0);
         resultado_BU : out signed(31 downto 0);
-        data_r2_RAM  : out signed(31 downto 0) -- saida de dados do banco de registradores para a RAM   
+        data_r2_RAM  : out signed(31 downto 0); -- saida de dados do banco de registradores para a RAM   
+        seletor_RAM    : in  std_logic; -- seletor que define se a ULA vai enviar o resultado para a RAM
+        resultado_RAM : out unsigned(6 downto 0) -- saida de dados da ULA para a RAM
     );
 end entity;
 
@@ -48,15 +50,15 @@ architecture a_BANCO_ULA of BANCO_ULA is
              resultado  : out signed(31 downto 0);
              OV         : out std_logic;
              Z          : out std_logic;
-             N          : out std_logic
+             N          : out std_logic;
+             resultado_RAM : out unsigned(6 downto 0);
+             seletor_RAM : in std_logic
         );
     end component;
     
     signal conexao_r1_prim_val, conexao_r2_mux_cte : signed(31 downto 0);
     signal saida_mux_cte                           : signed(31 downto 0);
     signal aux_data_r2_RAM                             : signed(31 downto 0);
-
-   
 
 begin
     inst_banco: banco port map(
@@ -85,7 +87,9 @@ begin
                   resultado  => resultado_BU,
                   Z          => Z_BU,
                   OV         => OV_BU,
-                  N          => N_BU
+                  N          => N_BU,
+                  resultado_RAM => resultado_RAM,
+                  seletor_RAM => seletor_RAM
     );
                        
 end architecture;

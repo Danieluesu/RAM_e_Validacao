@@ -18,7 +18,9 @@ entity ULA is
         resultado  : out signed(31 downto 0);
         OV         : out std_logic; --OVERFLOW
         Z          : out std_logic; --ZERO
-        N          : out std_logic  --NEGATIVO
+        N          : out std_logic;  --NEGATIVO
+        resultado_RAM : out unsigned(6 downto 0); -- saida de dados da ULA para a RAM
+        seletor_RAM : in std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
     );
 end entity ULA;
 
@@ -46,5 +48,7 @@ begin
     Z <= '1' when (prim_valor - seg_valor = 0) else '0';
     
     N <= resultado_int(31);
+
+    resultado_RAM <= unsigned(resultado_int(6 downto 0)) when seletor_RAM = '1' else (others => '0');
     
 end architecture;

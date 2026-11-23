@@ -24,7 +24,6 @@ entity UC is
          Z              : in  std_logic; -- flag de zero
          OV             : in  std_logic; -- flag de overflow
          N              : in  std_logic;  -- flag de negativo
-         address_RAM    : out unsigned(6 downto 0); -- endereco da RAM
          seletor_banco  : out std_logic -- seletor que define se o dado que vai ser escrito no banco vai receber um valor ou nao da RAM
     );
         
@@ -156,11 +155,11 @@ begin
 -- BPL (FORMATO D) (>) condicional Z = 0 and N = OV
 -- 1001
 
--- LW (FORMATO B) (carrega o valor da RAM para rd) e os 7 bits menos significativos sao o endereço
--- 1010 
+-- LW (FORMATO C) (carrega o valor da RAM para um registrador) 
+-- 1010 LW rd, cte(rs1) => rd <- RAM[cte + valor_rs1]
 
--- SW (FORMATO B) (armazena o valor de rd na RAM) e os 7 bits menos significativos sao o endereço
--- 1011
+-- SW (FORMATO C) (armazena o valor de um registrador na RAM) 
+-- 1011 SW rd, cte(rs1) => RAM[cte + valor_rs1] <- rd
 
 seletor_1 <= '1' when state_UC = "01" and opcode = "0001" else
              '0' when state_UC = "01" and opcode = "0010" else
@@ -168,6 +167,8 @@ seletor_1 <= '1' when state_UC = "01" and opcode = "0001" else
              '0' when state_UC = "01" and opcode = "0100" else
              '0' when state_UC = "01" and opcode = "0101" else
              '1' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
+             '0' when state_UC = "01" and opcode = "1010" else
+             '0' when state_UC = "01" and opcode = "1011" else
              '1';
 
 seletor_2 <= '0' when state_UC = "01" and opcode = "0001" else
@@ -176,6 +177,8 @@ seletor_2 <= '0' when state_UC = "01" and opcode = "0001" else
              '1' when state_UC = "01" and opcode = "0100" else
              '1' when state_UC = "01" and opcode = "0101" else
              '0' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
+             '0' when state_UC = "01" and opcode = "1010" else
+             '0' when state_UC = "01" and opcode = "1011" else
              '1';
 
 seletor_cte <= '1' when state_UC = "01" and opcode = "0001" else
@@ -184,6 +187,8 @@ seletor_cte <= '1' when state_UC = "01" and opcode = "0001" else
                '1' when state_UC = "01" and opcode = "0100" else
                '0' when state_UC = "01" and opcode = "0101" else
                '0' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
+               '1' when state_UC = "01" and opcode = "1010" else
+               '1' when state_UC = "01" and opcode = "1011" else
                '1';
 
 wr_instr <= rd when state_UC = "01" and
@@ -217,6 +222,10 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
                 when state_UC = "01" and opcode = "0011" else
             signed(preenche_C & unsigned(instr(5 downto 0)))
                 when state_UC = "01" and opcode = "0100" else
+            signed(preenche_C & unsigned(instr(5 downto 0)))
+                when state_UC = "01" and opcode = "1010" else
+            signed(preenche_C & unsigned(instr(5 downto 0)))
+                when state_UC = "01" and opcode = "1011" else
             (others => '0');
   
 
@@ -232,10 +241,6 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
                          else
               '0';
 
- address_RAM <= unsigned(instr(6 downto 0)) when state_UC = "01" and
-                                                (opcode = "1010" or
-                                                 opcode = "1011") else
-                (others => '0');
   -- SALTOS
  
   jump_signal           <= '1' when opcode = "0111" else
