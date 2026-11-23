@@ -17,11 +17,13 @@ architecture a_ROM of ROM is
       0  => B"0001_011_000000001", -- LD R3,1
       1  => B"0001_100_000000100", -- LD R4,4
       2  => B"0001_001_000001001", -- LD R1,9
-      3  => B"1011_011_000000001", -- Posicao 1 da RAM recebe o valor do registrador R3
-      4  => B"1011_001_000000100", -- Posicao 4 da RAM recebe o valor do registrador R1
-      5  => B"0011_001_011_011110", -- ADDI R1,R3,30
-      6  => B"0110_101_001_000000", -- MOV R5,R1 
-      7  => B"1010_010_000000100", -- R2 recebe o valor da posicao 4 da RAM
+      3  => B"0001_010_000001010", -- LD R2,10
+      4  => B"0001_101_000001111", -- LD R5,15
+      5  => B"1011_011_100_000001", -- SW R3, 1(R4) , carrega o valor do registrador R3 na posicao 1 + R4 da RAM
+      6  => B"1011_001_101_000100", -- SW R1, 4(R5) , carrega o valor do registrador R1 na posicao 4 + R5 da RAM
+      7  => B"1011_010_010_000011", -- SW R2, 3(R2) , carrega o valor do registrador R2 na posicao 3 + R2 da RAM
+      8  => B"1010_000_100_000001", -- LW R3, 1(R4) , carrega o valor da posicao 1 + R4 da RAM no registrador R0
+      9  => B"1010_111_101_000100", -- LW R7, 4(R5) , carrega o valor da posicao 4 + R5 da RAM no registrador R7
       -- abaixo: casos omissos => (zero em todos os bits)
       others => (others=>'0')
    );

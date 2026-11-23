@@ -19,7 +19,8 @@ entity UC_PC_ROM is
           OV             : in  std_logic; -- flag de overflow
           N              : in  std_logic;  -- flag de negativo
           address_RAM    : out unsigned(6 downto 0); -- endereco da RAM
-          seletor_banco   : out std_logic -- seletor que define se a ULA vai receber o valor do banco de registradores
+          seletor_banco   : out std_logic; -- seletor que define se a ULA vai receber o valor do banco de registradores
+          seletor_RAM    : out std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
    );
 end entity;
 
@@ -70,7 +71,8 @@ architecture UC_PC_ROM of UC_PC_ROM is
          OV             : in  std_logic; -- flag de overflow
          N              : in  std_logic;  -- flag de negativo
          address_RAM    : out unsigned(6 downto 0); -- endereco da RAM
-         seletor_banco   : out std_logic -- seletor que define se a ULA vai receber o valor do banco de registradores
+         seletor_banco   : out std_logic; -- seletor que define se a ULA vai receber o valor do banco de registradores
+         seletor_RAM    : out std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
       );
    end component;
 
@@ -109,7 +111,8 @@ begin
                N              => N,
                ram_wr_en_o => ram_wr_en,
                address_RAM => address_RAM,
-               seletor_banco => seletor_banco
+               seletor_banco => seletor_banco,
+               seletor_RAM => seletor_RAM
    );
 
    -- MUX que escolhe o próximo endereço do PC
