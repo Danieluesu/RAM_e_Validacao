@@ -14,17 +14,72 @@ architecture a_ROM of ROM is
    type mem is array (0 to 127) of unsigned(15 downto 0);
    constant content_rom : mem := (
       -- caso address_ROM => conteudo
-      0  => B"0001_011_000000001", -- LD R3,1
-      1  => B"0001_100_000000100", -- LD R4,4
-      2  => B"0001_001_000001001", -- LD R1,9
-      3  => B"0001_010_000001010", -- LD R2,10
-      4  => B"0001_101_000001111", -- LD R5,15
-      5  => B"1011_011_100_000001", -- SW R3, 1(R4) -> carrega o valor do registrador R3 na posicao 1 + R4 da RAM
-      6  => B"1011_001_101_000100", -- SW R1, 4(R5) -> carrega o valor do registrador R1 na posicao 4 + R5 da RAM
-      7  => B"1011_010_010_000011", -- SW R2, 3(R2) -> carrega o valor do registrador R2 na posicao 3 + R2 da RAM
-      8  => B"1010_000_100_000001", -- LW R3, 1(R4) -> carrega o valor da posicao 1 + R4 da RAM no registrador R0
-      9  => B"1010_111_101_000100", -- LW R7, 4(R5) -> carrega o valor da posicao 4 + R5 da RAM no registrador R7
-      -- abaixo: casos omissos => (zero em todos os bits)
+      0  => B"0001_000_000000010", -- LD R0,2
+      1  => B"0001_001_000000010", -- LD R1,2
+      2  => B"1011_000_001_000000", -- SW R0, 0(R1)
+      3  => B"0011_000_000_000001", -- ADDI R0,R0,1
+      4  => B"0011_001_001_000001", -- ADDI R1,R1,1
+      5  => B"0100_010_001_100000", -- SUBI R2,R1,32
+      6  => B"1001_000000000010", -- BPL R2,32,2
+      -- 0 ao 6 preencheendo a RAM com valores 2 a 32
+
+      --7  => B"0001_000_000000000", -- LD R0,0
+
+      --8  => B"0001_001_000000010", -- LD R1,2
+      --9  => B"1011_000_001_000000", -- SW R0, 0(R1)
+      --10 => B"0011_001_001_000010", -- ADDI R1,R1,2
+      --11 => B"0100_010_001_100000", -- SUBI R2,R1,32
+      --12 => B"1001_000000001001", -- BPL R2,32,9
+      -- eliminando os multiplos de 2 da RAM
+      
+      --13  => B"0001_001_000000011", -- LD R1,3
+      --14 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      --15 => B"0011_001_001_000011", -- ADDI R1,R1,3
+      --16 => B"0100_010_001_100000", -- SUBI R2,R1,32
+      --17 => B"1001_000000001110", -- BPL R2,32,14
+      -- eliminando os multiplos de 3 da RAM 
+      
+      --18  => B"0001_001_000000101", -- LD R1,5
+      --19 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      --20 => B"0011_001_001_000101", -- ADDI R1,R1,5
+      --21 => B"0100_010_001_100000", -- SUBI R2,R1,32
+      --22 => B"1001_000000010011", -- BPL R2,32,19
+      -- eliminando os multiplos de 5 da RAM 
+
+      --23  => B"0001_001_000000111", -- LD R1,7
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 7 da RAM 
+
+      --23  => B"0001_001_000001011", -- LD R1,11
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 11 da RAM 
+
+      --23  => B"0001_001_000001101", -- LD R1,13
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 13 da RAM 
+
+      --23  => B"0001_001_000010001", -- LD R1,17
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 17 da RAM 
+
+      --23  => B"0001_001_000010011", -- LD R1,19
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 19 da RAM 
+   
+      --23  => B"0001_001_000010111", -- LD R1,23
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 23 da RAM 
+
+      --23  => B"0001_001_000011101", -- LD R1,29
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 29 da RAM 
+
+      --23  => B"0001_001_000011111", -- LD R1,31
+      --24 => B"1011_000_001_000000", -- SW R0, 0(R1)
+      -- eliminando o numero 31 da RAM 
+
+
+
       others => (others=>'0')
    );
 begin
