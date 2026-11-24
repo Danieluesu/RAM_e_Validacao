@@ -252,8 +252,8 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
   -- SALTOS
  
   jump_signal           <= '1' when opcode = "0111" else
-                           '1' when opcode = "1000" and (Z_temp = to_signed(1, 32) or N /= OV) else
-                           '1' when opcode = "1001" and (Z_temp = to_signed(0, 32) and N = OV) else
+                           '1' when opcode = "1000" and (Z_temp = to_signed(1, 32) or N_temp /= OV_temp) else
+                           '1' when opcode = "1001" and (Z_temp = to_signed(0, 32) and N_temp = OV_temp) else
                            '0';
 
   data_signal           <= signed(instr(6 downto 0)) when opcode = "0111" or 
