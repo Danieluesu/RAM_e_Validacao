@@ -198,8 +198,8 @@ wr_instr <= rd when state_UC = "01" and
                      (opcode = "0011" and unsigned(instr(5 downto 0)) /= "000000") or
                       (opcode = "0100" and unsigned(instr(5 downto 0)) /= "000000") or
                       opcode = "0101" or
-                     (opcode = "0110" and unsigned(instr(5 downto 0)) = "000000")) or
-                     (opcode = "1010") else      
+                     (opcode = "0110" and unsigned(instr(5 downto 0)) = "000000") or
+                     opcode = "1010") else      
             (others => '0');
 
 r1_instr <= rs1 when state_UC = "01" and
