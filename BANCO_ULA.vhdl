@@ -21,8 +21,9 @@ entity BANCO_ULA is
         resultado_BU : out signed(31 downto 0);
         data_r2_RAM  : out signed(31 downto 0); -- saida de dados do banco de registradores para a RAM   
         seletor_RAM    : in  std_logic; -- seletor que define se a ULA vai enviar o resultado para a RAM
-        resultado_RAM : out unsigned(6 downto 0) -- saida de dados da ULA para a RAM
-    );
+        resultado_RAM : out unsigned(6 downto 0); -- saida de dados da ULA para a RAM
+        numero_primo  : out signed(31 downto 0) 
+        );
 end entity;
 
 architecture a_BANCO_ULA of BANCO_ULA is
@@ -91,5 +92,7 @@ begin
                   resultado_RAM => resultado_RAM,
                   seletor_RAM => seletor_RAM
     );
+
+    numero_primo <= conexao_r2_mux_cte when r2_BU = "100" else to_signed(0, 32);
                        
 end architecture;

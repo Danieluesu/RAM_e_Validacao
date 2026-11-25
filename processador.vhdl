@@ -32,7 +32,7 @@ architecture a_processador of processador is
         r2            : in  unsigned(2 downto 0);
         wr            : in  unsigned(2 downto 0);
         seletor_RAM    : in  std_logic; -- seletor que define se a ULA vai enviar o resultado para a RAM
-        numero_primo  : out signed(31 downto 0)
+        numero_primo   : out signed(31 downto 0)
         );
     end component;
     
@@ -75,7 +75,6 @@ architecture a_processador of processador is
     signal aux_wr_en_RAM     : std_logic;
     
     signal aux_seletor_RAM     : std_logic;
-    signal aux_numero_primo      : signed(31 downto 0);
 
 begin
 
@@ -95,8 +94,8 @@ begin
                                wr        => aux_wr,
                                seletor_banco => aux_seletor_banco,
                                wr_en_RAM     => aux_wr_en_RAM,
-                               numero_primo    => aux_numero_primo,
-                               seletor_RAM     => aux_seletor_RAM
+                               seletor_RAM     => aux_seletor_RAM,
+                               numero_primo => numero_primo
     );
 
     inst_UC_PC_ROM : UC_PC_ROM port map(
@@ -119,6 +118,5 @@ begin
                                seletor_RAM => aux_seletor_RAM
     );
 
-    numero_primo <= aux_numero_primo when aux_numero_primo /= to_signed(0, 32) else to_signed(0, 32);
            
 end architecture;

@@ -25,7 +25,7 @@ entity BANCO_ULA_RAM is
         wr            : in  unsigned(2 downto 0);
         seletor_RAM   : in  std_logic; -- seletor que define se a ULA vai enviar o resultado para a RAM
         numero_primo  : out signed(31 downto 0)
-    );
+        );
     
 end entity;
 
@@ -60,7 +60,8 @@ architecture a_BANCO_ULA_RAM of BANCO_ULA_RAM is
               resultado_BU : out signed(31 downto 0);
               data_r2_RAM  : out signed(31 downto 0); -- saida de dados do banco de registradores para a RAM
               resultado_RAM : out unsigned(6 downto 0); -- saida de dados da ULA para a RAM
-              seletor_RAM : in std_logic
+              seletor_RAM : in std_logic;
+              numero_primo: out signed(31 downto 0)
         );
     end component;
 
@@ -110,9 +111,9 @@ begin
                       resultado_BU => aux_data_ULA,
                       data_r2_RAM => aux_data_r2_RAM,
                       seletor_RAM => seletor_RAM,
-                      resultado_RAM => aux_resultado_RAM
+                      resultado_RAM => aux_resultado_RAM,
+                      numero_primo => numero_primo
     );
 
-    numero_primo <= aux_data_ram;
 
 end architecture;
