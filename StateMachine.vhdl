@@ -11,6 +11,7 @@ entity StateMachine is
 end entity;
 
 architecture a_StateMachine of StateMachine is
+   
    signal state_tmp: unsigned(1 downto 0);
 
 begin

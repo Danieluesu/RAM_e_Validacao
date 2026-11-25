@@ -14,6 +14,7 @@ entity MUX_PC is
 end entity;
 
 architecture a_MUX_PC of MUX_PC is
+
     signal soma_endereco : signed(7 downto 0);
     
 begin
@@ -24,4 +25,5 @@ begin
         unsigned(data_in_MUX)
         when (jump_MUX = '1' and cond_or_incond_MUX = '0') else
         adress_in_add_um;
+        
 end architecture;

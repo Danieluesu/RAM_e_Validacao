@@ -13,7 +13,9 @@ entity PC is
 end entity;
 
 architecture a_PC of PC is
+
     signal address_tmp : unsigned(6 downto 0);
+    
 begin
 
     process(clk_PC, rst_PC)

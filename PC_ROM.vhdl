@@ -40,19 +40,19 @@ architecture a_PC_ROM of PC_ROM is
 
 begin
     pc_add_inst: PC_add port map(
-                        clk_PC_add   => clk_PC_ROM,
-                        rst_PC_add   => rst_PC_ROM,
-                        wr_en_PC_add => wr_en_PC_ROM,
-                        address_out  => conection,
-                        address_in   => addr_in_PC,
-                        address_add  => addr_add_PC
-    );
+                                clk_PC_add   => clk_PC_ROM,
+                                rst_PC_add   => rst_PC_ROM,
+                                wr_en_PC_add => wr_en_PC_ROM,
+                                address_out  => conection,
+                                address_in   => addr_in_PC,
+                                address_add  => addr_add_PC
+                        );
 
     rom_inst: ROM port map(
-                  address_ROM => conection,
-                  instruction => inst_ROM,
-                  read_en     => read_en_PC_ROM
-    );
+                          address_ROM => conection,
+                          instruction => inst_ROM,
+                          read_en     => read_en_PC_ROM
+                  );
 
     addr_out_PC <= conection;
 

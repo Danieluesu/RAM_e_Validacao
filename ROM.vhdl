@@ -46,12 +46,13 @@ architecture a_ROM of ROM is
       22 => B"1001_000000010011",   -- BPL R2,30,19
       -- eliminando os multiplos de 5 da RAM
 
+      -- Nao precisamos fazer mais o 7, porque o crivo para exatamente em raiz de 32
+
       23  => B"0001_011_000000010", -- LD R3,2
       24 => B"1010_100_011_000000", -- LW R4, 0(R3)
       25 => B"0011_011_011_000001", -- ADDI R3,R3,1
       26 => B"0100_010_011_100001", -- SUBI R2,R3,33
       27 => B"1001_000000011000",   -- BPL R2,33,24
-   
 
       others => (others=>'0')
    );

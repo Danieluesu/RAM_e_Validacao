@@ -74,42 +74,42 @@ architecture a_processador of processador is
 begin
 
     inst_BANCO_ULA : BANCO_ULA_RAM port map(
-                               clk           => clk_geral,
-                               rst           => rst_geral,
-                               cte           => aux_cte,
-                               seletor_cte   => aux_seletor_cte,
-                               seletor_1     => aux_seletor_1,
-                               seletor_2     => aux_seletor_2,
-                               Z             => aux_Z,
-                               OV            => aux_OV,
-                               N             => aux_N,
-                               wr_en_banco   => aux_wr_en_banco,
-                               r1            => aux_r1,
-                               r2            => aux_r2,
-                               wr            => aux_wr,
-                               seletor_banco => aux_seletor_banco,
-                               wr_en_RAM     => aux_wr_en_RAM,
-                               seletor_RAM   => aux_seletor_RAM,
-                               numero_primo  => numero_primo
-    );
+                                           clk           => clk_geral,
+                                           rst           => rst_geral,
+                                           cte           => aux_cte,
+                                           seletor_cte   => aux_seletor_cte,
+                                           seletor_1     => aux_seletor_1,
+                                           seletor_2     => aux_seletor_2,
+                                           Z             => aux_Z,
+                                           OV            => aux_OV,
+                                           N             => aux_N,
+                                           wr_en_banco   => aux_wr_en_banco,
+                                           r1            => aux_r1,
+                                           r2            => aux_r2,
+                                           wr            => aux_wr,
+                                           seletor_banco => aux_seletor_banco,
+                                           wr_en_RAM     => aux_wr_en_RAM,
+                                           seletor_RAM   => aux_seletor_RAM,
+                                           numero_primo  => numero_primo
+                                   );
 
     inst_UC_PC_ROM : UC_PC_ROM port map(
-                               clk_UC_PC_ROM  => clk_geral,
-                               rst_UC_PC_ROM  => rst_geral,
-                               cte_inst_UC    => aux_cte,
-                               seletor_cte_UC => aux_seletor_cte,
-                               seletor_1_UC   => aux_seletor_1,
-                               seletor_2_UC   => aux_seletor_2,
-                               wr_en_banco    => aux_wr_en_banco,
-                               r1_instr_UC    => aux_r1,
-                               r2_instr_UC    => aux_r2,
-                               wr_instr_UC    => aux_wr,
-                               Z              => aux_Z,
-                               OV             => aux_OV,
-                               N              => aux_N,
-                               ram_wr_en      => aux_wr_en_RAM,
-                               seletor_banco  => aux_seletor_banco,
-                               seletor_RAM    => aux_seletor_RAM
-    );
+                                       clk_UC_PC_ROM  => clk_geral,
+                                       rst_UC_PC_ROM  => rst_geral,
+                                       cte_inst_UC    => aux_cte,
+                                       seletor_cte_UC => aux_seletor_cte,
+                                       seletor_1_UC   => aux_seletor_1,
+                                       seletor_2_UC   => aux_seletor_2,
+                                       wr_en_banco    => aux_wr_en_banco,
+                                       r1_instr_UC    => aux_r1,
+                                       r2_instr_UC    => aux_r2,
+                                       wr_instr_UC    => aux_wr,
+                                       Z              => aux_Z,
+                                       OV             => aux_OV,
+                                       N              => aux_N,
+                                       ram_wr_en      => aux_wr_en_RAM,
+                                       seletor_banco  => aux_seletor_banco,
+                                       seletor_RAM    => aux_seletor_RAM
+                               );
 
 end architecture;

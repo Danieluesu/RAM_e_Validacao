@@ -100,19 +100,19 @@ begin
                                       cte           => cte, 
                                       seletor_cte   => seletor_cte,
                                       seletor_1_BU  => seletor_1,
-                      seletor_2_BU  => seletor_2,
-                      Z_BU          => Z,
-                      OV_BU         => OV,
-                      N_BU          => N,
-                      r1_BU         => r1,
-                      r2_BU         => r2,
-                      wr_BU         => wr,
-                      data_BU       => aux_data_out,
-                      resultado_BU  => aux_data_ULA,
-                      data_r2_RAM   => aux_data_r2_RAM,
-                      seletor_RAM   => seletor_RAM,
-                      resultado_RAM => aux_resultado_RAM,
-                      numero_primo  => numero_primo
-    );
+                                      seletor_2_BU  => seletor_2,
+                                      Z_BU          => Z,
+                                      OV_BU         => OV,
+                                      N_BU          => N,
+                                      r1_BU         => r1,
+                                      r2_BU         => r2,
+                                      wr_BU         => wr,
+                                      data_BU       => aux_data_out,
+                                      resultado_BU  => aux_data_ULA,
+                                      data_r2_RAM   => aux_data_r2_RAM,
+                                      seletor_RAM   => seletor_RAM,
+                                      resultado_RAM => aux_resultado_RAM,
+                                      numero_primo  => numero_primo
+                              );
 
 end architecture;

@@ -70,43 +70,43 @@ architecture a_UC of UC is
 begin
 
   sm_inst: StateMachine port map(
-                        clk_SM => clk_UC,
-                        rst_SM => rst_UC,
-                        state  => state_UC -- 01 significa decodificar a instrucao
-  );
+                                clk_SM => clk_UC,
+                                rst_SM => rst_UC,
+                                state  => state_UC -- 01 significa decodificar a instrucao
+                        );
 
-  numero_Z <= (31 downto 1 => '0') & Z;
-  numero_N <= (31 downto 1 => '0') & N;
+  numero_Z  <= (31 downto 1 => '0') & Z;
+  numero_N  <= (31 downto 1 => '0') & N;
   numero_OV <= (31 downto 1 => '0') & OV;
 
   Z_flag: registrador port map(
-                        clk_reg   => clk_UC,
-                        rst_reg   => rst_UC,
-                        wr_en_reg => ULA_activate,
-                        data_in   => numero_Z,
-                        data_out  => Z_temp
-  );
+                              clk_reg   => clk_UC,
+                              rst_reg   => rst_UC,
+                              wr_en_reg => ULA_activate,
+                              data_in   => numero_Z,
+                              data_out  => Z_temp
+                      );
 
   N_flag: registrador port map(
-                        clk_reg   => clk_UC,
-                        rst_reg   => rst_UC,
-                        wr_en_reg => ULA_activate,
-                        data_in   => numero_N,
-                        data_out  => N_temp
-  );
+                              clk_reg   => clk_UC,
+                              rst_reg   => rst_UC,
+                              wr_en_reg => ULA_activate,
+                              data_in   => numero_N,
+                              data_out  => N_temp
+                      );
 
   OV_flag: registrador port map(
-                        clk_reg   => clk_UC,
-                        rst_reg   => rst_UC,
-                        wr_en_reg => ULA_activate,
-                        data_in   => numero_OV,
-                        data_out  => OV_temp
-  );
+                               clk_reg   => clk_UC,
+                               rst_reg   => rst_UC,
+                               wr_en_reg => ULA_activate,
+                               data_in   => numero_OV,
+                               data_out  => OV_temp
+                       );
 
   opcode     <= unsigned(instr(15 downto 12)) when state_UC = "01" else (others => '0');
-  rd         <= unsigned(instr(11 downto 9)) when state_UC = "01" else (others => '0');
-  rs1        <= unsigned(instr(8 downto 6)) when state_UC = "01" else (others => '0');
-  rs2        <= unsigned(instr(5 downto 3)) when state_UC = "01" else (others => '0');
+  rd         <= unsigned(instr(11 downto 9))  when state_UC = "01" else (others => '0');
+  rs1        <= unsigned(instr(8 downto 6))   when state_UC = "01" else (others => '0');
+  rs2        <= unsigned(instr(5 downto 3))   when state_UC = "01" else (others => '0');
   preenche_B <= (25 downto 0 => '0');
   preenche_C <= (25 downto 0 => '0');
 
@@ -118,7 +118,6 @@ begin
                   else '0';
 
 
- 
 -- FORMATOS DE INSTRUCOES:
 
 -- A: (15:12) OPCODE | (11:9) RD | (8:6) RS1 | (5:3) RS2 
@@ -190,28 +189,28 @@ seletor_cte <= '1' when state_UC = "01" and opcode = "0001" else
                '1' when state_UC = "01" and opcode = "1011" else
                '1';
 
-wr_instr <= rd when state_UC = "01" and
-                     (opcode = "0001" or
-                      opcode = "0010" or
-                     (opcode = "0011" and unsigned(instr(5 downto 0)) /= "000000") or
-                      (opcode = "0100" and unsigned(instr(5 downto 0)) /= "000000") or
-                      opcode = "0101" or
-                     (opcode = "0110" and unsigned(instr(5 downto 0)) = "000000") or
-                     opcode = "1010") else      
+wr_instr <= rd when state_UC = "01"    and
+                     (opcode = "0001"  or
+                      opcode = "0010"  or
+                     (opcode = "0011"  and unsigned(instr(5 downto 0)) /= "000000") or
+                     (opcode = "0100"  and unsigned(instr(5 downto 0)) /= "000000") or
+                      opcode = "0101"  or
+                     (opcode = "0110"  and unsigned(instr(5 downto 0)) = "000000") or
+                      opcode = "1010") else      
             (others => '0');
 
-r1_instr <= rs1 when state_UC = "01" and
-                      (opcode = "0010" or
-                       opcode = "0011" or
-                       opcode = "0100" or
-                       opcode = "1010" or
+r1_instr <= rs1 when state_UC = "01"    and
+                      (opcode = "0010"  or
+                       opcode = "0011"  or
+                       opcode = "0100"  or
+                       opcode = "1010"  or
                        opcode = "1011") else
-            rd when opcode = "0101" and state_UC = "01" else 
-            rd when opcode = "0110" and state_UC = "01" else
+            rd when opcode = "0101"     and state_UC = "01" else 
+            rd when opcode = "0110"     and state_UC = "01" else
             (others => '0');
 
-r2_instr <= rs2 when state_UC = "01" and
-                      (opcode = "0001" or
+r2_instr <= rs2 when state_UC = "01"    and
+                      (opcode = "0001"  or
                        opcode = "0010") else
             rs1 when opcode = "0101" and state_UC = "01" else 
             rs1 when opcode = "0110" and state_UC = "01" else
@@ -230,7 +229,6 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
             signed(preenche_C & unsigned(instr(5 downto 0)))
                 when state_UC = "01" and opcode = "1011" else
             (others => '0');
-  
 
 seletor_banco <= '1' when state_UC = "01" and
                         (opcode = "0001" or
@@ -239,14 +237,14 @@ seletor_banco <= '1' when state_UC = "01" and
                          opcode = "0100" or
                          opcode = "0101" or
                          opcode = "0110") else
-              '0' when state_UC = "01" and
-                        opcode = "1010" 
-                         else
-              '0';
+                 '0' when  state_UC = "01" and
+                        opcode = "1010" else
+                 '0';
+
 seletor_RAM <= '1' when state_UC = "01" and
                         (opcode = "1010" or
                          opcode = "1011") else
-                '0';
+               '0';
 
   -- SALTOS
  

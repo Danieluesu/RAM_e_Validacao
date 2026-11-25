@@ -91,51 +91,51 @@ begin
 
    -- Unidade de controle: UC
    sm_inst: UC port map(
-               clk_UC         => clk_UC_PC_ROM,
-               rst_UC         => rst_UC_PC_ROM,
-               pc_wr_en_o     => pc_wr_en_signal,
-               rom_read_en_o  => rom_read_en_signal,
-               banco_wr_en_o  => wr_en_banco,
-               PC_address_out => data_signal,
-               instr          => instr_rom,
-               jump           => jump_signal,
-               cond_or_incond => cond_or_incond_signal,
-               seletor_1      => seletor_1_UC,
-               seletor_2      => seletor_2_UC,
-               seletor_cte    => seletor_cte_UC,
-               cte_inst       => cte_inst_UC,
-               r1_instr       => r1_instr_UC,
-               r2_instr       => r2_instr_UC,
-               wr_instr       => wr_instr_UC,
-               Z              => Z,
-               OV             => OV,
-               N              => N,
-               ram_wr_en_o    => ram_wr_en,
-               seletor_banco  => seletor_banco,
-               seletor_RAM    => seletor_RAM
-   );
+                       clk_UC         => clk_UC_PC_ROM,
+                       rst_UC         => rst_UC_PC_ROM,
+                       pc_wr_en_o     => pc_wr_en_signal,
+                       rom_read_en_o  => rom_read_en_signal,
+                       banco_wr_en_o  => wr_en_banco,
+                       PC_address_out => data_signal,
+                       instr          => instr_rom,
+                       jump           => jump_signal,
+                       cond_or_incond => cond_or_incond_signal,
+                       seletor_1      => seletor_1_UC,
+                       seletor_2      => seletor_2_UC,
+                       seletor_cte    => seletor_cte_UC,
+                       cte_inst       => cte_inst_UC,
+                       r1_instr       => r1_instr_UC,
+                       r2_instr       => r2_instr_UC,
+                       wr_instr       => wr_instr_UC,
+                       Z              => Z,
+                       OV             => OV,
+                       N              => N,
+                       ram_wr_en_o    => ram_wr_en,
+                       seletor_banco  => seletor_banco,
+                       seletor_RAM    => seletor_RAM
+               );
 
    -- MUX que escolhe o próximo endereço do PC
    mux_pc_inst: MUX_PC port map(
-                       adress_in          => aux_inMUX_outPC,
-                       adress_in_add_um   => aux_addUM_inMUX,
-                       address_out        => aux_outMUX_inPC,
-                       jump_MUX           => jump_signal,
-                       cond_or_incond_MUX => cond_or_incond_signal,
-                       data_in_MUX        => data_signal
-   );
+                               adress_in          => aux_inMUX_outPC,
+                               adress_in_add_um   => aux_addUM_inMUX,
+                               address_out        => aux_outMUX_inPC,
+                               jump_MUX           => jump_signal,
+                               cond_or_incond_MUX => cond_or_incond_signal,
+                               data_in_MUX        => data_signal
+                       );
 
    -- PC e ROM
    pc_rom_inst: PC_ROM port map(
-                       clk_PC_ROM     => clk_UC_PC_ROM,
-                       rst_PC_ROM     => rst_UC_PC_ROM,
-                       wr_en_PC_ROM   => pc_wr_en_signal,
-                       read_en_PC_ROM => rom_read_en_signal,
-                       inst_ROM       => instr_rom,
-                       addr_in_PC     => aux_outMUX_inPC,
-                       addr_out_PC    => aux_inMUX_outPC,
-                       addr_add_PC    => aux_addUM_inMUX
-   );
+                               clk_PC_ROM     => clk_UC_PC_ROM,
+                               rst_PC_ROM     => rst_UC_PC_ROM,
+                               wr_en_PC_ROM   => pc_wr_en_signal,
+                               read_en_PC_ROM => rom_read_en_signal,
+                               inst_ROM       => instr_rom,
+                               addr_in_PC     => aux_outMUX_inPC,
+                               addr_out_PC    => aux_inMUX_outPC,
+                               addr_add_PC    => aux_addUM_inMUX
+                       );
 
    address_out <= aux_inMUX_outPC;
 

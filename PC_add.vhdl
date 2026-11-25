@@ -36,17 +36,17 @@ architecture a_PC_add of PC_add is
     
 begin
     pc_inst: PC port map(
-                clk_PC      => clk_PC_add,
-                rst_PC      => rst_PC_add,
-                wr_en_PC    => wr_en_PC_add,
-                address_in  => address_in,
-                address_out => conection
-    );
+                        clk_PC      => clk_PC_add,
+                        rst_PC      => rst_PC_add,
+                        wr_en_PC    => wr_en_PC_add,
+                        address_in  => address_in,
+                        address_out => conection
+                );
 
     add_um_inst: add_um port map(
-                        data_in  => conection,       
-                        data_out => address_add   
-    );
+                                data_in  => conection,       
+                                data_out => address_add   
+                        );
 
     address_out <= conection;  
 

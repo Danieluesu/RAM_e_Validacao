@@ -81,17 +81,17 @@ begin
                      conexao_r2_mux_cte;
     
     inst_ula: ula port map(
-                  prim_valor    => conexao_r1_prim_val, 
-                  seg_valor     => saida_mux_cte,
-                  seletor_1     => seletor_1_BU, 
-                  seletor_2     => seletor_2_BU,
-                  resultado     => resultado_BU,
-                  Z             => Z_BU,
-                  OV            => OV_BU,
-                  N             => N_BU,
-                  resultado_RAM => resultado_RAM,
-                  seletor_RAM   => seletor_RAM
-    );
+                          prim_valor    => conexao_r1_prim_val, 
+                          seg_valor     => saida_mux_cte,
+                          seletor_1     => seletor_1_BU, 
+                          seletor_2     => seletor_2_BU,
+                          resultado     => resultado_BU,
+                          Z             => Z_BU,
+                          OV            => OV_BU,
+                          N             => N_BU,
+                          resultado_RAM => resultado_RAM,
+                          seletor_RAM   => seletor_RAM
+                  );
 
     numero_primo <= conexao_r2_mux_cte when r2_BU = "100" else to_signed(0, 32);
                        

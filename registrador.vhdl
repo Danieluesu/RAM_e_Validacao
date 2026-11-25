@@ -13,6 +13,7 @@ entity registrador is
 end entity;
 
 architecture a_registrador of registrador is
+    
     signal registro: signed(31 downto 0);
 
 begin
