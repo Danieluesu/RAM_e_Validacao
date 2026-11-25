@@ -40,7 +40,7 @@ begin
 
     sim_time_proc: process
     begin
-        wait for 120000 ns;
+        wait for 180000 ns;
         finished <= '1';
         wait;
     end process sim_time_proc;
