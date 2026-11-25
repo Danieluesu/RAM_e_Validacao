@@ -3,11 +3,12 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity registrador is
-    port( clk_reg   : in std_logic;
-          rst_reg   : in std_logic;
-          wr_en_reg : in std_logic;
-          data_in   : in signed(31 downto 0);
-          data_out  : out signed(31 downto 0)
+    port( 
+        clk_reg   : in std_logic;
+        rst_reg   : in std_logic;
+        wr_en_reg : in std_logic;
+        data_in   : in signed(31 downto 0);
+        data_out  : out signed(31 downto 0)
     );
 end entity;
 

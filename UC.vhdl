@@ -26,8 +26,7 @@ entity UC is
          N              : in  std_logic;  -- flag de negativo
          seletor_banco  : out std_logic; -- seletor que define se o dado que vai ser escrito no banco vai receber um valor ou nao da RAM
          seletor_RAM    : out std_logic -- seletor que define se a ULA vai enviar o resultado para a RAM
-    );
-        
+    );    
 end entity;
 
 architecture a_UC of UC is
@@ -61,13 +60,12 @@ architecture a_UC of UC is
         signal jump_signal           : std_logic; -- vai ter salto?
         signal cond_or_incond_signal : std_logic; -- condicional ou incondicional?
         signal ULA_activate          : std_logic; -- sinal que ativa a ULA quando a instrucao for ADD, ADDI, SUB, SUBI
-        signal numero_Z : signed(31 downto 0);
-        signal numero_N : signed(31 downto 0);
-        signal numero_OV : signed(31 downto 0);
-        signal Z_temp : signed(31 downto 0);
-        signal N_temp : signed(31 downto 0);
-        signal OV_temp : signed(31 downto 0);
-
+        signal numero_Z              : signed(31 downto 0);
+        signal numero_N              : signed(31 downto 0);
+        signal numero_OV             : signed(31 downto 0);
+        signal Z_temp                : signed(31 downto 0);
+        signal N_temp                : signed(31 downto 0);
+        signal OV_temp               : signed(31 downto 0);
 
 begin
 
@@ -218,6 +216,7 @@ r2_instr <= rs2 when state_UC = "01" and
             rs1 when opcode = "0101" and state_UC = "01" else 
             rs1 when opcode = "0110" and state_UC = "01" else
             rd  when opcode = "1011" and state_UC = "01" else -- SW
+            rd  when opcode = "1010" and state_UC = "01" else -- LW
             (others => '0');
 
 cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
@@ -233,7 +232,7 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
             (others => '0');
   
 
- seletor_banco <= '1' when state_UC = "01" and
+seletor_banco <= '1' when state_UC = "01" and
                         (opcode = "0001" or
                          opcode = "0010" or
                          opcode = "0011" or
@@ -244,7 +243,7 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
                         opcode = "1010" 
                          else
               '0';
-    seletor_RAM <= '1' when state_UC = "01" and
+seletor_RAM <= '1' when state_UC = "01" and
                         (opcode = "1010" or
                          opcode = "1011") else
                 '0';
