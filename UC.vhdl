@@ -159,6 +159,9 @@ begin
 -- SW (FORMATO C) (armazena o valor de um registrador na RAM) 
 -- 1011 SW rd, cte(rs1) => RAM[cte + valor_rs1] <- rd
 
+-- DEC (FORMATO B)
+-- 1100 DEC rd, cte
+
 seletor_1 <= '1' when state_UC = "01" and opcode = "0001" else
              '0' when state_UC = "01" and opcode = "0010" else
              '0' when state_UC = "01" and opcode = "0011" and unsigned(instr(5 downto 0)) /= "000000" else
@@ -167,6 +170,7 @@ seletor_1 <= '1' when state_UC = "01" and opcode = "0001" else
              '1' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
              '0' when state_UC = "01" and opcode = "1010" else
              '0' when state_UC = "01" and opcode = "1011" else
+             '0' when state_UC = "01" and opcode = "1100" else
              '1';
 
 seletor_2 <= '0' when state_UC = "01" and opcode = "0001" else
@@ -177,6 +181,7 @@ seletor_2 <= '0' when state_UC = "01" and opcode = "0001" else
              '0' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
              '0' when state_UC = "01" and opcode = "1010" else
              '0' when state_UC = "01" and opcode = "1011" else
+             '1' when state_UC = "01" and opcode = "1100" else
              '1';
 
 seletor_cte <= '1' when state_UC = "01" and opcode = "0001" else
@@ -187,6 +192,7 @@ seletor_cte <= '1' when state_UC = "01" and opcode = "0001" else
                '0' when state_UC = "01" and opcode = "0110" and unsigned(instr(5 downto 0)) = "000000" else
                '1' when state_UC = "01" and opcode = "1010" else
                '1' when state_UC = "01" and opcode = "1011" else
+               '1' when state_UC = "01" and opcode = "1100" else
                '1';
 
 wr_instr <= rd when state_UC = "01"    and
@@ -196,7 +202,8 @@ wr_instr <= rd when state_UC = "01"    and
                      (opcode = "0100"  and unsigned(instr(5 downto 0)) /= "000000") or
                       opcode = "0101"  or
                      (opcode = "0110"  and unsigned(instr(5 downto 0)) = "000000") or
-                      opcode = "1010") else      
+                      opcode = "1010" or 
+                      opcode = "1100") else      
             (others => '0');
 
 r1_instr <= rs1 when state_UC = "01"    and
@@ -207,6 +214,7 @@ r1_instr <= rs1 when state_UC = "01"    and
                        opcode = "1011") else
             rd when opcode = "0101"     and state_UC = "01" else 
             rd when opcode = "0110"     and state_UC = "01" else
+            rd when opcode = "1100"     and state_UC = "01" else
             (others => '0');
 
 r2_instr <= rs2 when state_UC = "01"    and
@@ -228,6 +236,8 @@ cte_inst <= signed(preenche_B & unsigned(instr(5 downto 0)))
                 when state_UC = "01" and opcode = "1010" else
             signed(preenche_C & unsigned(instr(5 downto 0)))
                 when state_UC = "01" and opcode = "1011" else
+            signed(preenche_B & unsigned(instr(5 downto 0)))
+                when state_UC = "01" and opcode = "1100" else
             (others => '0');
 
 seletor_banco <= '1' when state_UC = "01" and
@@ -236,7 +246,8 @@ seletor_banco <= '1' when state_UC = "01" and
                          opcode = "0011" or
                          opcode = "0100" or
                          opcode = "0101" or
-                         opcode = "0110") else
+                         opcode = "0110" or 
+                         opcode = "1100") else
                  '0' when  state_UC = "01" and
                         opcode = "1010" else
                  '0';
